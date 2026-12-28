@@ -75,12 +75,10 @@ Note that the cargo must be shipped in the order given, so using a ship of capac
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
         int low = weights[0];
+        int high = 0;
         for(int weight : weights){
             low = Math.max(low, weight);
-        }
-        int high = 0;
-        for(int i = 0; i < weights.length; i++){
-            high += weights[i];
+            high += weight;
         }
         int ans = high;
 
@@ -100,11 +98,11 @@ class Solution {
         int count = 1;
         int sum = 0;
 
-        for(int i = 0; i < weights.length; i++){
-            if(sum + weights[i] <= capacity){
-                sum += weights[i];
+        for(int weight : weights){
+            if(sum + weight <= capacity){
+                sum += weight;
             }else{
-                sum = weights[i];
+                sum = weight;
                 count++;
             }
         }
