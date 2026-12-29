@@ -68,16 +68,14 @@ class Solution {
         int maxSum = nums[0];
 
         int totalSum = nums[0];
-        
+
         for(int i = 1; i < nums.length; i++){
             minEndingHere = Math.min(nums[i], minEndingHere + nums[i]);
             maxEndingHere = Math.max(nums[i], maxEndingHere + nums[i]);
-            if(minSum > minEndingHere){
-                minSum = minEndingHere;
-            }
-            if(maxSum < maxEndingHere){
-                maxSum = maxEndingHere;
-            }
+
+            minSum = Math.min(minSum, minEndingHere);
+            maxSum = Math.max(maxSum, maxEndingHere);
+
             totalSum += nums[i];
         }
         if(maxSum < 0){
