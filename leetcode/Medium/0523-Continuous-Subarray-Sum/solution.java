@@ -10,24 +10,11 @@ class Solution {
         int prefixSum = 0;
         for(int i = 0; i < nums.length; i++){
             prefixSum += nums[i];
-            if(k == 0){
-                if(map.containsKey(prefixSum)){
-                    if((i - map.get(prefixSum)) >= 2){
-                        return true;
-                    }
-                }else{
-                    map.put(prefixSum, i);
-                }
-                continue;
+            int key = (k == 0)? prefixSum : prefixSum % k;
+            if(map.containsKey(key) && i - map.get(key) >= 2){
+                return true;
             }
-            int remainder = prefixSum % k;
-            if(map.containsKey(remainder)){
-                if((i - map.get(remainder)) >= 2){
-                    return true;
-                }
-            }else{
-                map.put(remainder, i);
-            }
+            map.putIfAbsent(key, i);
         }
         return false;
     }
